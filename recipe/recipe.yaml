@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: whyqd
-  version: "1.2.8"
+  version: "2.0.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/whyqd-${{ version }}.tar.gz
-  sha256: 05ce9a28bd7545d9337c26d96d3702ae7926408a9460d34e49cfaac72b6c83ae
+  sha256: 307a72292c14c1163f19d1baf03e1a5d3d1478dd7c432f43ea47ec127532ab5a
 
 build:
   number: 0
