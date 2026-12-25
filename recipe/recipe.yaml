@@ -2,7 +2,8 @@ schema_version: 1
 
 context:
   name: whyqd
-  version: "1.2.8"
+  version: "2.0.0"
+  python_min: "3.12"
 
 package:
   name: ${{ name|lower }}
@@ -10,34 +11,33 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/whyqd-${{ version }}.tar.gz
-  sha256: 05ce9a28bd7545d9337c26d96d3702ae7926408a9460d34e49cfaac72b6c83ae
+  sha256: 307a72292c14c1163f19d1baf03e1a5d3d1478dd7c432f43ea47ec127532ab5a
 
 build:
   number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - whyqd=whyqd.cli:whyqd
 
 requirements:
   host:
     - python ${{ python_min }}.*
-    - poetry-core >=1.0.0
+    - hatchling >=1.27
     - pip
   run:
     - python >=${{ python_min }},<4.0
-    - numpy >=1.21.1
-    - openpyxl >=3.0.7
-    - pandas >=1.5.2
-    - xlrd >=2.0.1
-    - pydantic >=1.8.2
-    - tabulate >=0.8.9
-    - ray-core >=2.2.0
-    - modin >=0.25.1
-    - randomname >=0.2.1
-    - pyarrow >=11.0.0
-    - setuptools >=67.7.2
-    - python-dotenv >=1.0.0
-    - grpcio >=1.59.3
-    - pydantic-settings >=2.8.1,<3.0.0
+    - click >=8.5.1,<9
+    - fastexcel >=0.21.0,<0.22
+    - packaging >=26.3,<27
+    - polars >=2.0.0,<3
+    - pyarrow >=24,<27
+    - pydantic >=2.13.4,<3
+    - pydantic-settings >=2.14.1,<3
+    - python-calamine ==0.9.0
+    - randomname >=0.2.1,<0.3
+    - rfc8785 >=0.1.4,<0.2   
 
 tests:
   - python:
@@ -47,6 +47,11 @@ tests:
       python_version:
         - ${{ python_min }}.*
         - "*"
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - whyqd --help
 
 about:
   summary: A curatorial toolkit intended to produce well-structured and predictable data for research analysis.
